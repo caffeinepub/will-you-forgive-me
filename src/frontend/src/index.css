@@ -1,0 +1,197 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Romantic warm palette */
+    /* Warm cream background: #F6F1E6 → oklch ~0.96 0.018 85 */
+    --background: 0.96 0.018 85;
+    /* Deep brown foreground: #2B1F1A → oklch ~0.22 0.03 40 */
+    --foreground: 0.22 0.03 40;
+    /* Card: slightly off-white cream */
+    --card: 0.98 0.01 85;
+    --card-foreground: 0.22 0.03 40;
+    --popover: 0.98 0.01 85;
+    --popover-foreground: 0.22 0.03 40;
+    /* Rose primary: #C86F7E → oklch ~0.62 0.12 10 */
+    --primary: 0.62 0.12 10;
+    --primary-foreground: 0.98 0.005 85;
+    /* Blush secondary: #EAD6D0 → oklch ~0.88 0.03 18 */
+    --secondary: 0.88 0.03 18;
+    --secondary-foreground: 0.22 0.03 40;
+    /* Muted: light blush */
+    --muted: 0.93 0.02 18;
+    --muted-foreground: 0.5 0.03 40;
+    /* Accent: golden-brown #A88954 → oklch ~0.62 0.09 75 */
+    --accent: 0.62 0.09 75;
+    --accent-foreground: 0.98 0.005 85;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.85 0.025 18;
+    --input: 0.88 0.025 18;
+    --ring: 0.62 0.12 10;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.96 0.018 85;
+    --sidebar-foreground: 0.22 0.03 40;
+    --sidebar-primary: 0.62 0.12 10;
+    --sidebar-primary-foreground: 0.98 0.005 85;
+    --sidebar-accent: 0.88 0.03 18;
+    --sidebar-accent-foreground: 0.22 0.03 40;
+    --sidebar-border: 0.85 0.025 18;
+    --sidebar-ring: 0.62 0.12 10;
+
+    /* Custom romantic tokens */
+    --rose: 0.62 0.12 10;
+    --blush: 0.88 0.03 18;
+    --cream: 0.96 0.018 85;
+    --deep-brown: 0.22 0.03 40;
+    --golden: 0.62 0.09 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Lato", sans-serif;
+  }
+}
+
+/* Floating hearts background */
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0.5) rotate(-10deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.2) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-15px);
+  }
+  75% {
+    transform: translateX(15px);
+  }
+}
+
+@keyframes pulse-heart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes heartBurst {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3) rotate(45deg) translateY(-60px);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowRing {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+.float-heart {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp linear infinite, sway ease-in-out infinite;
+  z-index: 0;
+}
+
+.animate-pulse-heart {
+  animation: pulse-heart 1.5s ease-in-out infinite;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.glow-ring {
+  animation: glowRing 3s ease-in-out infinite;
+}
+
+.lyrics-text {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  line-height: 1.9;
+}
+
+.heading-serif {
+  font-family: "Playfair Display", serif;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    oklch(0.22 0.03 40) 0%,
+    oklch(0.62 0.09 75) 50%,
+    oklch(0.22 0.03 40) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
